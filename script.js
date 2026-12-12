@@ -252,10 +252,15 @@
      5) Mobile menu closes on link tap
   --------------------------------------------------------- */
   var navToggle = document.getElementById('nav-toggle');
+  var mobileMenu = document.querySelector('.mobile-menu');
   if (navToggle) {
+    navToggle.addEventListener('change', function () {
+      if (mobileMenu) mobileMenu.classList.toggle('open', navToggle.checked);
+    });
     document.querySelectorAll('.mobile-menu a').forEach(function (a) {
       a.addEventListener('click', function () {
         navToggle.checked = false;
+        if (mobileMenu) mobileMenu.classList.remove('open');
       });
     });
   }

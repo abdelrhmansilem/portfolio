@@ -285,7 +285,8 @@ code {
   color: var(--white);
 }
 
-.nav-check:checked ~ .mobile-menu {
+.nav-inner:has(#nav-toggle:checked) .mobile-menu,
+.mobile-menu.open {
   display: flex;
 }
 
@@ -1273,6 +1274,31 @@ code {
   .burger {
     display: flex;
   }
+  .nav-check:checked + .burger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-check:checked + .burger span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-check:checked + .burger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  .hero {
+    padding-top: 84px;
+    padding-bottom: 20px;
+  }
+  .hero-stage {
+    gap: 20px;
+  }
+  .hero-center {
+    padding: 10px 0 4px;
+  }
+  .section {
+    padding: 58px 0;
+  }
+  .section-head {
+    margin-bottom: 28px;
+  }
   .about-content,
   .work-grid,
   .practice-grid {
@@ -1282,16 +1308,75 @@ code {
     display: none;
   }
   .email-line {
-    flex-direction: column;
-    align-items: flex-start;
+    padding: 16px 18px;
+  }
+  .email-addr {
+    font-size: 0.92rem;
   }
 }
 
 @media (max-width: 520px) {
+  .container {
+    padding: 0 18px;
+  }
+  .btn-nav-cta {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: clamp(2.45rem, 11vw, 3.1rem);
+    margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .btn-tangerine,
+  .btn-glass {
+    padding: 11px 20px;
+    font-size: 0.88rem;
+  }
+  .hero-dock {
+    padding: 10px 12px 12px;
+  }
+  .dock-step {
+    font-size: 0.86rem;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .skill-lang {
+    padding: 16px 12px;
+  }
+  .info-list {
+    padding: 0 14px;
+  }
+  .info-list li {
+    gap: 10px;
+    font-size: 0.83rem;
+  }
+  .info-list .val {
+    text-align: right;
+  }
   .contact-links {
     grid-template-columns: 1fr;
   }
-  .btn-nav-cta {
-    display: none;
+  .footer {
+    margin-top: 44px;
+  }
+  .footer .container {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
   }
 }
