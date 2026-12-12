@@ -1,14 +1,12 @@
 /* ============================================================
    Abdelrhman Salim — Portfolio
-   JS: particle background, dark/light theme, mobile menu, scroll nav
+   JS: hero particle canvas, 3-step dock, theme toggle, scroll nav
    ============================================================ */
 (function () {
   'use strict';
 
   /* ---------------------------------------------------------
      1) Dark / Light theme toggle
-     - stored in localStorage
-     - falls back to system preference when unset
   --------------------------------------------------------- */
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme-toggle');
@@ -21,7 +19,7 @@
     root.dataset.theme = mode;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', mode === 'dark' ? '#0e1412' : '#f8f7f3');
+      meta.setAttribute('content', mode === 'dark' ? '#07231B' : '#0F5C45');
     }
   }
 
@@ -35,25 +33,63 @@
     });
   }
 
-  // follow OS theme changes while the user has no explicit preference
-  var schemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  function onSchemeChange(e) {
-    var stored = null;
-    try {
-      stored = localStorage.getItem('theme');
-    } catch (err) {}
-    if (!stored) {
-      applyTheme(e.matches ? 'dark' : 'light');
+  /* ---------------------------------------------------------
+     2) Navbar scroll state
+  --------------------------------------------------------- */
+  var navbar = document.getElementById('navbar');
+  function updateNavbar() {
+    if (!navbar) return;
+    navbar.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  updateNavbar();
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+
+  /* ---------------------------------------------------------
+     3) Hero 3-step interactive dock (Hunt / Reverse / Automate)
+  --------------------------------------------------------- */
+  var dockTabs = Array.prototype.slice.call(document.querySelectorAll('.dock-tab'));
+  var dockFill = document.getElementById('dock-fill');
+  var activeStep = 0;
+  var dockTimer = null;
+
+  function setDockStep(idx, scrollToTarget) {
+    if (!dockTabs.length || !dockFill) return;
+    activeStep = idx % dockTabs.length;
+    dockTabs.forEach(function (tab, i) {
+      var isActive = i === activeStep;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    dockFill.style.width = ((activeStep + 1) / dockTabs.length) * 100 + '%';
+
+    if (scrollToTarget) {
+      var sel = dockTabs[activeStep].getAttribute('data-target');
+      var target = sel ? document.querySelector(sel) : null;
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   }
-  if (typeof schemeMedia.addEventListener === 'function') {
-    schemeMedia.addEventListener('change', onSchemeChange);
+
+  if (dockTabs.length) {
+    dockTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        if (dockTimer) {
+          clearInterval(dockTimer);
+          dockTimer = null;
+        }
+        var alreadyActive = idx === activeStep;
+        setDockStep(idx, alreadyActive);
+      });
+    });
+
+    dockTimer = setInterval(function () {
+      setDockStep(activeStep + 1, false);
+    }, 4500);
   }
 
   /* ---------------------------------------------------------
-     2) Animated particle-network background (canvas)
-     Calm emerald nodes, soft linking lines, mouse attraction.
-     Colors adapt automatically to the active theme.
+     4) Hero particle-network canvas (White & Tangerine on Emerald)
   --------------------------------------------------------- */
   var canvas = document.getElementById('bg-canvas');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,53 +97,35 @@
   var W = 0, H = 0, dpr = 1;
   var nodes = [];
   var raf = null;
-  var LINK = 120;   // max node-node link distance
-  var MOUSE = 150;  // mouse interaction radius
+  var LINK = 115;
+  var MOUSE = 150;
   var mouse = { x: -9999, y: -9999 };
 
   function rand(a, b) {
     return a + Math.random() * (b - a);
   }
 
-  function palette() {
-    var dark = currentTheme() === 'dark';
-    return dark
-      ? {
-          node: '94, 214, 175',   // brighter mint on dark bg
-          accent: '223, 194, 128',
-          nodeA: 0.9,
-          linkA: 0.16,
-          mouseA: 0.3
-        }
-      : {
-          node: '53, 160, 126',   // deep emerald on light bg
-          accent: '176, 141, 87',
-          nodeA: 0.75,
-          linkA: 0.22,
-          mouseA: 0.3
-        };
-  }
-
   function makeNodes() {
-    var count = Math.min(90, Math.max(26, Math.round((W * H) / 22000)));
+    var count = Math.min(70, Math.max(24, Math.round((W * H) / 24000)));
     nodes = [];
     for (var i = 0; i < count; i++) {
       nodes.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: rand(-0.28, 0.28),
-        vy: rand(-0.22, 0.22),
-        r: rand(1, 2.2),
-        gold: Math.random() < 0.14
+        vx: rand(-0.24, 0.24),
+        vy: rand(-0.2, 0.2),
+        r: rand(1, 2.1),
+        tangerine: Math.random() < 0.22
       });
     }
   }
 
   function resize() {
-    if (!ctx) return;
+    if (!ctx || !canvas) return;
+    var rect = canvas.parentElement.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
+    W = rect.width;
+    H = rect.height;
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -122,17 +140,15 @@
       n.x += n.vx;
       n.y += n.vy;
 
-      // gentle attraction toward the cursor
       dx = mouse.x - n.x;
       dy = mouse.y - n.y;
       d = dx * dx + dy * dy;
       if (d < MOUSE * MOUSE && d > 1) {
         d = Math.sqrt(d);
-        n.x += (dx / d) * 0.35;
-        n.y += (dy / d) * 0.35;
+        n.x += (dx / d) * 0.3;
+        n.y += (dy / d) * 0.3;
       }
 
-      // wrap around the edges (seamless field)
       if (n.x < -20) n.x = W + 20;
       else if (n.x > W + 20) n.x = -20;
       if (n.y < -20) n.y = H + 20;
@@ -142,12 +158,9 @@
 
   function draw() {
     if (!ctx) return;
-    var p = palette();
     var i, j, a, b, dx, dy, d2, d, alpha;
-
     ctx.clearRect(0, 0, W, H);
 
-    // linking lines between close nodes
     for (i = 0; i < nodes.length; i++) {
       a = nodes[i];
       for (j = i + 1; j < nodes.length; j++) {
@@ -157,8 +170,8 @@
         d2 = dx * dx + dy * dy;
         if (d2 < LINK * LINK) {
           d = Math.sqrt(d2);
-          alpha = (1 - d / LINK) * p.linkA;
-          ctx.strokeStyle = 'rgba(' + p.node + ', ' + alpha.toFixed(3) + ')';
+          alpha = (1 - d / LINK) * 0.16;
+          ctx.strokeStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -167,14 +180,13 @@
         }
       }
 
-      // shimmering accent links toward the cursor
       dx = a.x - mouse.x;
       dy = a.y - mouse.y;
       d2 = dx * dx + dy * dy;
       if (d2 < MOUSE * MOUSE) {
         d = Math.sqrt(d2);
-        alpha = (1 - d / MOUSE) * p.mouseA;
-        ctx.strokeStyle = 'rgba(' + p.accent + ', ' + alpha.toFixed(3) + ')';
+        alpha = (1 - d / MOUSE) * 0.32;
+        ctx.strokeStyle = 'rgba(242, 140, 40, ' + alpha.toFixed(3) + ')';
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(mouse.x, mouse.y);
@@ -182,10 +194,11 @@
       }
     }
 
-    // nodes
     for (i = 0; i < nodes.length; i++) {
       a = nodes[i];
-      ctx.fillStyle = 'rgba(' + (a.gold ? p.accent : p.node) + ', ' + p.nodeA + ')';
+      ctx.fillStyle = a.tangerine
+        ? 'rgba(242, 140, 40, 0.85)'
+        : 'rgba(255, 255, 255, 0.68)';
       ctx.beginPath();
       ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
       ctx.fill();
@@ -217,8 +230,9 @@
 
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', function (e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
+      var rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
     }, { passive: true });
     window.addEventListener('mouseout', function () {
       mouse.x = -9999;
@@ -230,12 +244,12 @@
       else start();
     });
 
-    if (reducedMotion) draw(); // one static frame only
+    if (reducedMotion) draw();
     else start();
   }
 
   /* ---------------------------------------------------------
-     3) Mobile hamburger menu closes on link tap
+     5) Mobile menu closes on link tap
   --------------------------------------------------------- */
   var navToggle = document.getElementById('nav-toggle');
   if (navToggle) {
@@ -247,7 +261,7 @@
   }
 
   /* ---------------------------------------------------------
-     4) Highlight the active section in the nav while scrolling
+     6) Highlight active section in nav while scrolling
   --------------------------------------------------------- */
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('.nav-links a, .mobile-menu a')
@@ -262,7 +276,6 @@
       l.classList.toggle('active', isActive);
     });
   }
-  markActive('home');
 
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {

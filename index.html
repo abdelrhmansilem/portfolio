@@ -6,22 +6,21 @@
   <meta name="description" content="Abdelrhman Salim — CyberSecurity & Software Engineering Student, Bug Bounty Hunter on HackerOne, Bugcrowd & private programs. Web security, Android reverse engineering and AI-assisted security tooling." />
   <meta name="author" content="Abdelrhman Salim" />
   <meta name="keywords" content="CyberSecurity, Bug Bounty, HackerOne, Bugcrowd, Pentesting, OWASP, PortSwigger, HackTheBox, TryHackMe, Reverse Engineering, Android Security, APK, Ghidra, Frida, AI Security" />
-  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="theme-color" content="#0F5C45" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>Abdelrhman Salim — CyberSecurity Student & Bug Bounty Hunter</title>
+  <title>Abdelrhman Salim — CyberSecurity Student &amp; Bug Bounty Hunter</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('theme') ||
-          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var t = localStorage.getItem('theme') || 'light';
         document.documentElement.dataset.theme = t;
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', t === 'dark' ? '#0e1412' : '#f8f7f3');
+        if (m) m.setAttribute('content', t === 'dark' ? '#07231B' : '#0F5C45');
       } catch (e) {}
     })();
   </script>
@@ -29,49 +28,41 @@
 </head>
 <body>
 
-  <!-- ================= ANIMATED BACKGROUND ================= -->
-  <div class="bg-fx" aria-hidden="true">
-    <canvas id="bg-canvas"></canvas>
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
-    <span class="orb orb-3"></span>
-    <span class="mote" style="--x:6%;  --s:3px; --t:30s; --dl:-3s"></span>
-    <span class="mote gold" style="--x:15%; --s:2px; --t:38s; --dl:-18s"></span>
-    <span class="mote" style="--x:24%; --s:2px; --t:26s; --dl:-9s"></span>
-    <span class="mote" style="--x:34%; --s:3px; --t:44s; --dl:-30s"></span>
-    <span class="mote gold" style="--x:44%; --s:2px; --t:32s; --dl:-12s"></span>
-    <span class="mote" style="--x:53%; --s:2px; --t:36s; --dl:-6s"></span>
-    <span class="mote gold" style="--x:62%; --s:3px; --t:42s; --dl:-24s"></span>
-    <span class="mote" style="--x:71%; --s:2px; --t:28s; --dl:-15s"></span>
-    <span class="mote" style="--x:80%; --s:3px; --t:48s; --dl:-34s"></span>
-    <span class="mote gold" style="--x:88%; --s:2px; --t:34s; --dl:-8s"></span>
-    <span class="mote" style="--x:94%; --s:2px; --t:40s; --dl:-20s"></span>
-  </div>
-
   <!-- ================= NAVBAR ================= -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="logo">&lt;<span class="logo-accent">silem</span> /&gt;</a>
-      <nav class="nav-links">
-        <a href="#home" class="active">Home</a>
+      <a href="#home" class="logo" aria-label="Abdelrhman Salim Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M12 2L4 6.5V12.5C4 17.5 7.4 21.8 12 23C16.6 21.8 20 17.5 20 12.5V6.5L12 2Z" fill="#F28C28"/>
+            <path d="M9.5 12.5L11.3 14.3L15 10.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">silem</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#programs">Targets</a>
         <a href="#reversing">Reversing</a>
         <a href="#ai">AI</a>
         <a href="#practice">Practice</a>
-        <a href="#contact">Contact</a>
       </nav>
-      <a href="#contact" class="btn btn-sm btn-outline nav-cta">Hire Me</a>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode" title="Switch theme">
-        <svg class="t-ico t-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="t-ico t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
-      <input type="checkbox" id="nav-toggle" class="nav-check" />
-      <label for="nav-toggle" class="burger" aria-label="Open navigation menu">
-        <span></span><span></span><span></span>
-      </label>
-      <nav class="mobile-menu">
+
+      <div class="nav-right">
+        <a href="#contact" class="btn-nav-cta">Hire Me</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode" title="Switch theme">
+          <svg class="t-ico t-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="t-ico t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <input type="checkbox" id="nav-toggle" class="nav-check" />
+        <label for="nav-toggle" class="burger" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </label>
+      </div>
+
+      <nav class="mobile-menu" aria-label="Mobile navigation">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
@@ -84,113 +75,136 @@
     </div>
   </header>
 
-  <!-- ================= HERO ================= -->
+  <!-- ================= HERO (Emerald + White + Tangerine) ================= -->
   <section id="home" class="hero">
-    <div class="container hero-inner">
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="hero-horizon" aria-hidden="true"></div>
 
-      <div class="hero-text">
-        <p class="hero-badge">// Welcome to my portfolio</p>
+    <div class="container hero-stage">
+      <!-- Floating Glass Stat Badge Left -->
+      <div class="float-badge float-left">
+        <span class="float-val">2nd yr</span>
+        <span class="float-lbl">Suez Canal Univ.</span>
+      </div>
+
+      <!-- Floating Glass Stat Badge Right -->
+      <div class="float-badge float-right">
+        <span class="float-val">9+</span>
+        <span class="float-lbl">bounty targets</span>
+      </div>
+
+      <!-- Centered Editorial Hero -->
+      <div class="hero-center">
+        <span class="hero-eyebrow">CyberSecurity Student · Bug Bounty Hunter</span>
         <h1 class="hero-title">
-          Hi, I'm <span class="accent">Abdelrhman<br />Salim</span>
+          Abdelrhman<br />Salim.
         </h1>
-        <h2 class="hero-roles">
-          <span class="role fixed-role">CyberSecurity Student</span>
-          <span class="typing-anim">
-            <span>Software Engineering Student</span>
-            <span>Bug Bounty Hunter</span>
-            <span>Problem Solver</span>
-            <span>CyberSecurity Student</span>
-          </span>
-          <span class="caret">▍</span>
-        </h2>
-        <p class="hero-desc">
-          A 19-year-old Computer &amp; Information student at Suez Canal University,
-          hunting bugs on HackerOne, Bugcrowd &amp; private programs — reverse
-          engineering shipped Android and native binaries, and building AI-assisted
-          security tooling.
+        <p class="hero-sub">
+          Hunting bugs on HackerOne, Bugcrowd &amp; private programs — reverse engineering
+          shipped Android and native binaries, and building AI-assisted security tooling.
         </p>
 
-        <div class="hero-socials">
-          <a href="https://github.com/abdelrhmansilem" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.13-.02-2.05-3.2.7-3.88-1.36-3.88-1.36-.53-1.32-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.38 2.9-.39.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.05.78 2.12 0 1.54-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.22 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/abdelrhman-silem-61050a384/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-          </a>
-          <a href="https://x.com/SilemAbdelrhman" target="_blank" rel="noopener" class="social-btn" aria-label="X (Twitter)">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.24 2.25H8.1l4.71 6.23 5.43-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
-          </a>
-          <a href="https://medium.com/@abdelrhmansleem998" target="_blank" rel="noopener" class="social-btn" aria-label="Medium">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.54 12A6.77 6.77 0 0 1 6.77 18.77 6.77 6.77 0 0 1 6.77 5.23 6.77 6.77 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.39 6.42-1.88 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.39 2.88 3.39 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75S24 8.83 24 12z"/></svg>
-          </a>
-        </div>
-
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Get In Touch →</a>
-          <a href="#about" class="btn btn-outline">More About Me</a>
+          <a href="#contact" class="btn-tangerine">Get In Touch</a>
+          <a href="#programs" class="btn-glass">See my work</a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/abdelrhmansilem" target="_blank" rel="noopener" class="hero-social-pill" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.13-.02-2.05-3.2.7-3.88-1.36-3.88-1.36-.53-1.32-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.38 2.9-.39.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.05.78 2.12 0 1.54-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.22 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/abdelrhman-silem-61050a384/" target="_blank" rel="noopener" class="hero-social-pill" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <a href="https://x.com/SilemAbdelrhman" target="_blank" rel="noopener" class="hero-social-pill" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.24 2.25H8.1l4.71 6.23 5.43-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+          </a>
+          <a href="https://medium.com/@abdelrhmansleem998" target="_blank" rel="noopener" class="hero-social-pill" aria-label="Medium">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.54 12A6.77 6.77 0 0 1 6.77 18.77 6.77 6.77 0 0 1 6.77 5.23 6.77 6.77 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.39 6.42-1.88 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.39 2.88 3.39 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75S24 8.83 24 12z"/></svg>
+          </a>
         </div>
       </div>
 
-      <!-- Terminal card -->
-      <div class="terminal">
-        <div class="terminal-bar">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-          <span class="terminal-title">abdelrhman@kali: ~</span>
+      <!-- Bottom 3-Step Glassmorphic Process Bar (Design / Build / Care -> Hunt / Reverse / Automate) -->
+      <div class="hero-dock" id="hero-dock">
+        <div class="dock-tabs" role="tablist" aria-label="Core focus areas">
+          <button type="button" class="dock-tab active" data-step="0" data-target="#programs" role="tab" aria-selected="true">
+            <span class="dock-step">Hunt</span>
+            <span class="dock-meta">Web · API · Logic Vulns</span>
+          </button>
+          <button type="button" class="dock-tab" data-step="1" data-target="#reversing" role="tab" aria-selected="false">
+            <span class="dock-step">Reverse</span>
+            <span class="dock-meta">Android APK · Ghidra · Frida</span>
+          </button>
+          <button type="button" class="dock-tab" data-step="2" data-target="#ai" role="tab" aria-selected="false">
+            <span class="dock-step">Automate</span>
+            <span class="dock-meta">AI Pipeline · Custom MCP</span>
+          </button>
         </div>
-        <div class="terminal-body">
-          <p><span class="prompt">➜</span> <span class="cmd">whoami</span></p>
-          <p class="output">abdelrhman_silem</p>
-
-          <p><span class="prompt">➜</span> <span class="cmd">cat profile.txt</span></p>
-          <p class="output">Name&nbsp;&nbsp;&nbsp;: Abdelrhman Salim</p>
-          <p class="output">Role&nbsp;&nbsp;&nbsp;: CyberSecurity &amp; Software Eng. Student</p>
-          <p class="output">Email&nbsp;&nbsp;: <a href="mailto:abdelrhmansleem998@gmail.com">abdelrhmansleem998@gmail.com</a></p>
-
-          <p><span class="prompt">➜</span> <span class="cmd">cat targets.txt</span></p>
-          <p class="output">[+] HackerOne</p>
-          <p class="output">[+] Bugcrowd</p>
-          <p class="output">[+] Private Programs</p>
-
-          <p><span class="prompt">➜</span> <span class="cmd">cat focus.txt</span></p>
-          <p class="output">Web · API · Android RE · AI tooling</p>
-
-          <p><span class="prompt">➜</span> <span class="cmd">nmap --skills</span></p>
-          <p class="output status">Status: <span class="blink">Hunting bugs... ▌</span></p>
+        <div class="dock-track" aria-hidden="true">
+          <span class="dock-fill" id="dock-fill"></span>
         </div>
       </div>
-
     </div>
   </section>
 
   <!-- ================= ABOUT ================= -->
   <section id="about" class="section">
     <div class="container">
-      <h2 class="section-title"><span class="accent">#</span> About Me</h2>
-      <p class="section-sub">Quick facts about who I am and what I do.</p>
+      <div class="section-head">
+        <span class="section-tag">01 · Profile</span>
+        <h2 class="section-title">About Me</h2>
+        <p class="section-sub">Quick facts about who I am, what I study, and how I approach security.</p>
+      </div>
 
-      <div class="about-grid">
-        <div class="profile-card glass">
-          <div class="profile-banner">
-            <img src="me.jpeg" alt="Abdelrhman Salim" />
+      <div class="about-layout">
+        <!-- Left column: Profile Card + Terminal -->
+        <div class="about-left">
+          <div class="profile-card surface">
+            <div class="profile-banner">
+              <img src="me.jpeg" alt="Abdelrhman Salim" />
+            </div>
+            <img class="avatar" src="me-head.jpg" alt="Abdelrhman Salim" />
+            <h3>Abdelrhman Salim <span class="verified" title="Verified">✔</span></h3>
+            <p class="profile-tag">CyberSecurity Student · Bug Bounty Hunter</p>
+
+            <ul class="info-list">
+              <li><span class="key">Age</span><span class="val">19 Years Old</span></li>
+              <li><span class="key">Country</span><span class="val">Egypt 🇪🇬</span></li>
+              <li><span class="key">University</span><span class="val">Suez Canal University</span></li>
+              <li><span class="key">College</span><span class="val">Computer &amp; Information</span></li>
+              <li><span class="key">Level</span><span class="val">2nd Level</span></li>
+              <li><span class="key">GPA</span><span class="val">2.25</span></li>
+            </ul>
           </div>
-          <img class="avatar" src="me-head.jpg" alt="Abdelrhman Salim" />
-          <h3>Abdelrhman Salim <span class="verified">✔</span></h3>
-          <p class="profile-tag">CyberSecurity Student · Bug Bounty Hunter</p>
 
-          <ul class="info-list">
-            <li><span class="key">Age</span><span class="val">19 Years Old</span></li>
-            <li><span class="key">Country</span><span class="val">Egypt 🇪🇬</span></li>
-            <li><span class="key">University</span><span class="val">Suez Canal University</span></li>
-            <li><span class="key">College</span><span class="val">Computer &amp; Information</span></li>
-            <li><span class="key">Level</span><span class="val">2nd Level</span></li>
-            <li><span class="key">GPA</span><span class="val">2.25</span></li>
-          </ul>
+          <!-- Terminal Card -->
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="terminal-title">abdelrhman@kali: ~</span>
+            </div>
+            <div class="terminal-body">
+              <p><span class="prompt">➜</span> <span class="cmd">whoami</span></p>
+              <p class="output">abdelrhman_silem</p>
+
+              <p><span class="prompt">➜</span> <span class="cmd">cat targets.txt</span></p>
+              <p class="output">[+] HackerOne · Bugcrowd · Private</p>
+
+              <p><span class="prompt">➜</span> <span class="cmd">cat focus.txt</span></p>
+              <p class="output">Web · API · Android RE · AI tooling</p>
+
+              <p><span class="prompt">➜</span> <span class="cmd">nmap --status</span></p>
+              <p class="output status">Status: <span class="blink">Hunting bugs... ▌</span></p>
+            </div>
+          </div>
         </div>
 
+        <!-- Right column: 4 Cards -->
         <div class="about-content">
-          <div class="about-card glass">
+          <div class="about-card surface">
             <div class="icon-box">🎓</div>
             <h3>Education</h3>
             <p>
@@ -200,17 +214,17 @@
             </p>
           </div>
 
-          <div class="about-card glass">
+          <div class="about-card surface">
             <div class="icon-box">🛡️</div>
             <h3>Bug Bounty</h3>
             <p>
               Active bug bounty hunter on <strong>HackerOne</strong>, <strong>Bugcrowd</strong>
               and <strong>Private Programs</strong>. Known for writing
-              <strong>clear, high-quality reports</strong> 💯.
+              <strong>clear, high-quality reports</strong>.
             </p>
           </div>
 
-          <div class="about-card glass">
+          <div class="about-card surface">
             <div class="icon-box">💻</div>
             <h3>Problem Solving</h3>
             <p>
@@ -219,7 +233,7 @@
             </p>
           </div>
 
-          <div class="about-card glass">
+          <div class="about-card surface">
             <div class="icon-box">🚀</div>
             <h3>Self Development</h3>
             <p>
@@ -235,37 +249,40 @@
   <!-- ================= SKILLS ================= -->
   <section id="skills" class="section section-alt">
     <div class="container">
-      <h2 class="section-title"><span class="accent">#</span> Skills</h2>
-      <p class="section-sub">Programming, security expertise and soft skills I use every day.</p>
+      <div class="section-head">
+        <span class="section-tag">02 · Capabilities</span>
+        <h2 class="section-title">Skills &amp; Stack</h2>
+        <p class="section-sub">Programming, security expertise and soft skills I use every day.</p>
+      </div>
 
       <h3 class="skill-group-title">⚡ Programming Languages</h3>
       <div class="skills-grid">
-        <div class="skill-lang glass">
+        <div class="skill-lang surface">
           <span class="lang-logo"><img src="icons/cpp.svg" alt="C++ logo" loading="lazy" /></span>
           <p class="lang-name">C++</p>
           <p class="lang-use">Problem Solving · ICPC</p>
         </div>
-        <div class="skill-lang glass">
+        <div class="skill-lang surface">
           <span class="lang-logo"><img src="icons/java.svg" alt="Java logo" loading="lazy" /></span>
           <p class="lang-name">Java</p>
           <p class="lang-use">OOP · Applications</p>
         </div>
-        <div class="skill-lang glass">
+        <div class="skill-lang surface">
           <span class="lang-logo"><img src="icons/javascript.svg" alt="JavaScript logo" loading="lazy" /></span>
           <p class="lang-name">JavaScript</p>
           <p class="lang-use">Web · XSS Recon</p>
         </div>
-        <div class="skill-lang glass">
+        <div class="skill-lang surface">
           <span class="lang-logo"><img src="icons/python.svg" alt="Python logo" loading="lazy" /></span>
           <p class="lang-name">Python</p>
           <p class="lang-use">Automation · Scripting</p>
         </div>
-        <div class="skill-lang glass">
+        <div class="skill-lang surface">
           <span class="lang-logo"><img src="icons/bash.svg" alt="Bash logo" loading="lazy" /></span>
           <p class="lang-name">Bash</p>
           <p class="lang-use">Linux · Automation</p>
         </div>
-        <div class="skill-lang glass">
+        <div class="skill-lang surface">
           <span class="lang-logo"><img src="icons/c.svg" alt="C logo" loading="lazy" /></span>
           <p class="lang-name">C</p>
           <p class="lang-use">Fundamentals · Memory</p>
@@ -300,67 +317,70 @@
   <!-- ================= TARGETS ================= -->
   <section id="programs" class="section">
     <div class="container">
-      <h2 class="section-title"><span class="accent">#</span> Bug Bounty Targets</h2>
-      <p class="section-sub">Programs I hunt on — public bounty programs, VDPs and private engagements.</p>
+      <div class="section-head">
+        <span class="section-tag">03 · Engagements</span>
+        <h2 class="section-title">Bug Bounty Targets</h2>
+        <p class="section-sub">Programs I hunt on — public bounty programs, VDPs and private engagements.</p>
+      </div>
 
       <div class="work-grid">
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag h1">HackerOne</span></div>
           <h3>Agoda</h3>
           <p>CORS origin reflection with credentials on sensitive endpoints (card deletion, name change), plus a review of the two-tier JWT architecture.</p>
           <div class="work-tags"><span>CORS</span><span>Access Control</span><span>JWT</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag h1">HackerOne</span></div>
           <h3>Vodafone Egypt</h3>
           <p>OAuth authorization code leaking to a third-party domain through the <code>x-dtreferer</code> header.</p>
           <div class="work-tags"><span>OAuth</span><span>Token Leak</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag h1">HackerOne</span></div>
           <h3>Arc</h3>
           <p>Consensus signer without anti-equivocation state, an unauthenticated CL admin RPC, and pending-state blocklist gaps — each proven with a local harness (6/6 and 12/12).</p>
           <div class="work-tags"><span>Consensus</span><span>RPC</span><span>Source Review</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag h1">HackerOne</span></div>
           <h3>Syfe</h3>
           <p>WAF bypass through an exposed origin IP with Laravel debug mode live in production, plus a referral IDOR leaking user PII.</p>
           <div class="work-tags"><span>WAF Bypass</span><span>IDOR</span><span>Info Disclosure</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag bc">Bugcrowd</span></div>
           <h3>Just Eat Takeaway</h3>
           <p>XSS sanitizer bypass in the SSR fallback path of the PIE design system cookie-banner component.</p>
           <div class="work-tags"><span>XSS</span><span>SSR</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag h1">HackerOne VDP</span></div>
           <h3>McGraw-Hill</h3>
           <p>Unauthenticated AEM JCR content disclosure through a <code>.xml</code> selector on a staging host.</p>
           <div class="work-tags"><span>AEM</span><span>Content Disclosure</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag priv">Private</span></div>
           <h3>Lexzur</h3>
           <p>Cross-tenant BOLA leaking JWTs, CSRF + IDOR on the user edit endpoint, anonymous Confluence REST exposure, and an unauthenticated Swagger UI on the Lexa AI API.</p>
           <div class="work-tags"><span>BOLA</span><span>CSRF</span><span>API Exposure</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag priv">Private</span></div>
           <h3>Khatwetk</h3>
           <p>CORS wildcard with credentials, a publicly readable S3 bucket, a DOM-based open redirect, JWT stored in localStorage, and payment endpoint findings.</p>
           <div class="work-tags"><span>CORS</span><span>S3</span><span>Open Redirect</span></div>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="work-head"><span class="target-tag priv">Private</span></div>
           <h3>FCI</h3>
           <p>Unauthenticated API exposing instructor PII.</p>
@@ -392,41 +412,44 @@
   <!-- ================= REVERSE ENGINEERING ================= -->
   <section id="reversing" class="section section-alt">
     <div class="container">
-      <h2 class="section-title"><span class="accent">#</span> Reverse Engineering</h2>
-      <p class="section-sub">Taking shipped binaries apart — Android first, native code where the answer lives there.</p>
+      <div class="section-head">
+        <span class="section-tag">04 · Binary Analysis</span>
+        <h2 class="section-title">Reverse Engineering</h2>
+        <p class="section-sub">Taking shipped binaries apart — Android first, native code where the answer lives there.</p>
+      </div>
 
       <div class="work-grid">
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">📱</div>
           <h3>Android APK reverse engineering</h3>
           <p>jadx and apktool against a production game client: 10,385 classes, 6,721 DEX files and 10,859 resources mapped, then swept for credentials and internal endpoints.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🧩</div>
           <h3>Native binary analysis</h3>
           <p>Ghidra headless analysis and decompilation on a 493 MB Unreal <code>libUnreal.so</code>, with symbol and property sweeps for engine configuration and credential material.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">⚙️</div>
           <h3>Runtime instrumentation</h3>
           <p>Frida on a physical device to dump live configuration and observe API traffic where static analysis dead-ends.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🔐</div>
           <h3>Signing &amp; provenance</h3>
           <p>APK Signing Block parsing for v2/v3 certificates, so a build is proven vendor-signed before it is trusted, plus pinning checks against intercepted traffic.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🔎</div>
           <h3>Secret triage</h3>
           <p>121 base64 literals decoded and leaked API keys validated with read-only oracles — a key that unlocks nothing is dropped instead of reported.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🧰</div>
           <h3>Toolchain</h3>
           <p>adb · apktool · uber-apk-signer · jadx · Ghidra · Frida · Python for the glue that ties them together.</p>
@@ -438,41 +461,44 @@
   <!-- ================= AI ================= -->
   <section id="ai" class="section">
     <div class="container">
-      <h2 class="section-title"><span class="accent">#</span> AI &amp; Automation</h2>
-      <p class="section-sub">Models as a force multiplier — the machine proposes, evidence decides.</p>
+      <div class="section-head">
+        <span class="section-tag">05 · Tooling</span>
+        <h2 class="section-title">AI &amp; Automation</h2>
+        <p class="section-sub">Models as a force multiplier — the machine proposes, evidence decides.</p>
+      </div>
 
       <div class="work-grid">
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🤖</div>
           <h3>AI-assisted hunting pipeline</h3>
           <p>Recon → triage → validation driven by agents, with hard gates: every candidate still has to pass a control-vs-attack diff and a replay before it is called a finding.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">💬</div>
           <h3>VirusAi.py</h3>
           <p>Telegram security bot powered by Gemini, answering on-demand recon and tooling questions.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🕷️</div>
           <h3>AI XSS scanner</h3>
           <p>mitmproxy interception feeding a Groq-hosted model that classifies reflected contexts instead of pattern-matching payloads.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🔌</div>
           <h3>Custom MCP tooling</h3>
           <p>jadx, Ghidra and Android-device MCP servers wired into the agent, so the model drives real tooling instead of guessing at output.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🧪</div>
           <h3>LLM application security</h3>
           <p>Prompt injection, indirect injection through documents, and agentic tool-use abuse — my current research direction.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <div class="icon-box">🧠</div>
           <h3>Rules over vibes</h3>
           <p>Writing the agent contracts and gates — scope lock, finder ≠ validator, evidence-first — that keep AI output usable.</p>
@@ -484,24 +510,27 @@
   <!-- ================= PRACTICE ================= -->
   <section id="practice" class="section section-alt">
     <div class="container">
-      <h2 class="section-title"><span class="accent">#</span> Learning &amp; Practice</h2>
-      <p class="section-sub">Platforms where I train, practice CTFs and sharpen my skills.</p>
+      <div class="section-head">
+        <span class="section-tag">06 · Growth</span>
+        <h2 class="section-title">Learning &amp; Practice</h2>
+        <p class="section-sub">Platforms where I train, practice CTFs and sharpen my skills.</p>
+      </div>
 
       <h3 class="skill-group-title">📜 Certifications</h3>
       <div class="work-grid">
-        <article class="work-card glass">
+        <article class="work-card surface">
           <span class="cert-issuer">Google · Coursera</span>
           <h3>Google Cybersecurity Professional Certificate</h3>
           <p>Eight-course professional certificate covering security foundations, network security, Linux and SQL, threats and vulnerabilities, and incident detection and response.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <span class="cert-issuer">McKinsey.org</span>
           <h3>McKinsey Forward Program</h3>
           <p>McKinsey's Forward program on structured problem solving, communication and digital-analytical skills for early-career professionals.</p>
         </article>
 
-        <article class="work-card glass">
+        <article class="work-card surface">
           <span class="cert-issuer">Harvard University</span>
           <h3>CS50x — Introduction to Computer Science</h3>
           <p>Algorithms, data structures, memory, Python, SQL and web development — CS50's core computer science curriculum.</p>
@@ -509,7 +538,7 @@
       </div>
 
       <div class="practice-grid">
-        <div class="practice-card glass">
+        <div class="practice-card surface">
           <div class="practice-head">
             <span class="platform-icon tryhackme"><img src="icons/tryhackme.ico" alt="TryHackMe" /></span>
             <span class="status-tag studying">Currently Studying</span>
@@ -519,7 +548,7 @@
           <div class="progress"><span style="--w: 60%"></span></div>
         </div>
 
-        <div class="practice-card glass">
+        <div class="practice-card surface">
           <div class="practice-head">
             <span class="platform-icon portswigger"><img src="icons/portswigger.ico" alt="PortSwigger" /></span>
             <span class="status-tag solving">Solving Labs</span>
@@ -529,7 +558,7 @@
           <div class="progress"><span style="--w: 65%"></span></div>
         </div>
 
-        <div class="practice-card glass">
+        <div class="practice-card surface">
           <div class="practice-head">
             <span class="platform-icon hackthebox"><img src="icons/hackthebox.ico" alt="HackTheBox" /></span>
             <span class="status-tag ctf">CTFs</span>
@@ -539,7 +568,7 @@
           <div class="progress"><span style="--w: 70%"></span></div>
         </div>
 
-        <div class="practice-card glass">
+        <div class="practice-card surface">
           <div class="practice-head">
             <span class="platform-icon icpc"><img src="icons/icpc.ico" alt="ICPC" /></span>
             <span class="status-tag done">Achievement</span>
@@ -552,46 +581,49 @@
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section id="contact" class="section section-alt">
+  <!-- ================= CONTACT (Emerald Footer Zone) ================= -->
+  <section id="contact" class="section contact-emerald">
     <div class="container contact-wrap">
-      <h2 class="section-title"><span class="accent">#</span> Contact Me</h2>
-      <p class="section-sub">Want to collaborate, report to a private program, or just say hi?</p>
+      <div class="section-head center">
+        <span class="section-tag tag-light">07 · Connect</span>
+        <h2 class="section-title title-light">Let's Work Together.</h2>
+        <p class="section-sub sub-light">Want to collaborate, invite me to a private program, or just say hi?</p>
+      </div>
 
-      <p class="contact-line glass">
+      <p class="contact-line">
         <span class="cmd-line"><span class="prompt">➜</span> <span class="cmd">./connect.sh</span></span>
-        <span class="comment">// Open source → my profiles ↓</span>
+        <span class="comment">// Direct email &amp; profiles ↓</span>
       </p>
 
-      <a href="mailto:abdelrhmansleem998@gmail.com" class="email-line glass">
+      <a href="mailto:abdelrhmansleem998@gmail.com" class="email-line">
         <span class="email-label">Email</span>
         <span class="email-addr">abdelrhmansleem998@gmail.com</span>
         <span class="email-arrow">→</span>
       </a>
 
       <div class="contact-links">
-        <a href="https://www.linkedin.com/in/abdelrhman-silem-61050a384/" target="_blank" rel="noopener" class="contact-card glass">
+        <a href="https://www.linkedin.com/in/abdelrhman-silem-61050a384/" target="_blank" rel="noopener" class="contact-card">
           <span class="c-icon li"><img src="icons/linkedin.svg" alt="" /></span>
           <div>
             <h4>LinkedIn</h4>
             <p>abdelrhman-silem</p>
           </div>
         </a>
-        <a href="https://x.com/SilemAbdelrhman" target="_blank" rel="noopener" class="contact-card glass">
+        <a href="https://x.com/SilemAbdelrhman" target="_blank" rel="noopener" class="contact-card">
           <span class="c-icon x"><img src="icons/x.svg" alt="" /></span>
           <div>
             <h4>X / Twitter</h4>
             <p>@SilemAbdelrhman</p>
           </div>
         </a>
-        <a href="https://github.com/abdelrhmansilem" target="_blank" rel="noopener" class="contact-card glass">
+        <a href="https://github.com/abdelrhmansilem" target="_blank" rel="noopener" class="contact-card">
           <span class="c-icon gh"><img src="icons/github.svg" alt="" /></span>
           <div>
             <h4>GitHub</h4>
             <p>abdelrhmansilem</p>
           </div>
         </a>
-        <a href="https://medium.com/@abdelrhmansleem998" target="_blank" rel="noopener" class="contact-card glass">
+        <a href="https://medium.com/@abdelrhmansleem998" target="_blank" rel="noopener" class="contact-card">
           <span class="c-icon me"><img src="icons/medium.svg" alt="" /></span>
           <div>
             <h4>Medium</h4>
@@ -600,15 +632,14 @@
         </a>
       </div>
     </div>
-  </section>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="footer">
-    <div class="container">
-      <p>&lt;/&gt; Built with ❤️ by <strong>Abdelrhman Salim</strong></p>
-      <p class="footer-dev">© 2026</p>
-    </div>
-  </footer>
+    <footer class="footer">
+      <div class="container">
+        <p>&lt;/&gt; Built by <strong>Abdelrhman Salim</strong></p>
+        <p class="footer-dev">© 2026</p>
+      </div>
+    </footer>
+  </section>
 
   <script src="script.js" defer></script>
 </body>
