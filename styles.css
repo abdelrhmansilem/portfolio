@@ -254,6 +254,15 @@ main{position:relative; z-index:2}
   color:#ffb9be; background:rgba(255,43,58,.1);
   border:1px solid rgba(255,43,58,.22); border-radius:6px; padding:3px 8px;
 }
+.card-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.card-links .pill{padding:8px 14px; font-size:12.5px}
+.issuer-link{
+  display:inline-flex; align-items:center; gap:6px; margin-top:14px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--text); border-bottom:1px solid rgba(255,43,58,.45); padding-bottom:2px;
+  text-decoration:none; transition:color .2s, border-color .2s;
+}
+.issuer-link:hover{color:var(--red-bright); border-color:var(--red-bright)}
 .platforms{
   margin:44px 0 0; padding-top:22px; border-top:1px solid var(--line-soft);
   color:var(--muted); font-size:14px; line-height:1.9;
@@ -276,7 +285,6 @@ main{position:relative; z-index:2}
 }
 .about-photo img{
   width:100%; display:block; border-radius:18px;
-  filter:grayscale(1) contrast(1.08);
 }
 .about-photo::after{
   content:""; position:absolute; inset:0; border-radius:18px; pointer-events:none; z-index:1;

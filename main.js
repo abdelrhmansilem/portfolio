@@ -177,83 +177,62 @@ async function init3D() {
   const lock = new THREE.Group();
   world.add(lock);
 
-  /* Rounded rectangle body */
-  const BW = 1.55;
-  const BH = 1.42;
-  const BR = 0.28;
-  const DEPTH = 0.5;
-  const BEVEL = 0.1;
+  /* Rounded armored cyber shield */
+  const shieldShape = new THREE.Shape();
+  shieldShape.moveTo(0, 1.32);
+  shieldShape.bezierCurveTo(0.45, 1.24, 0.92, 1.02, 1.06, 0.88);
+  shieldShape.lineTo(1.02, -0.02);
+  shieldShape.bezierCurveTo(0.96, -0.78, 0.44, -1.24, 0, -1.48);
+  shieldShape.bezierCurveTo(-0.44, -1.24, -0.96, -0.78, -1.02, -0.02);
+  shieldShape.lineTo(-1.06, 0.88);
+  shieldShape.bezierCurveTo(-0.92, 1.02, -0.45, 1.24, 0, 1.32);
 
-  const bodyShape = new THREE.Shape();
-  const x0 = -BW / 2;
-  const y0 = -BH / 2;
-  bodyShape.moveTo(x0 + BR, y0);
-  bodyShape.lineTo(x0 + BW - BR, y0);
-  bodyShape.quadraticCurveTo(x0 + BW, y0, x0 + BW, y0 + BR);
-  bodyShape.lineTo(x0 + BW, y0 + BH - BR);
-  bodyShape.quadraticCurveTo(x0 + BW, y0 + BH, x0 + BW - BR, y0 + BH);
-  bodyShape.lineTo(x0 + BR, y0 + BH);
-  bodyShape.quadraticCurveTo(x0, y0 + BH, x0, y0 + BH - BR);
-  bodyShape.lineTo(x0, y0 + BR);
-  bodyShape.quadraticCurveTo(x0, y0, x0 + BR, y0);
-
-  const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
-    depth: DEPTH,
+  const shieldGeo = new THREE.ExtrudeGeometry(shieldShape, {
+    depth: 0.36,
     bevelEnabled: true,
-    bevelThickness: BEVEL,
-    bevelSize: BEVEL,
+    bevelThickness: 0.12,
+    bevelSize: 0.09,
     bevelSegments: 6,
+    curveSegments: 32
+  });
+  shieldGeo.center();
+  const shieldMesh = new THREE.Mesh(shieldGeo, chromeMat);
+  lock.add(shieldMesh);
+
+  /* Inner recessed obsidian plate */
+  const innerShape = new THREE.Shape();
+  innerShape.moveTo(0, 0.96);
+  innerShape.bezierCurveTo(0.32, 0.9, 0.66, 0.74, 0.75, 0.64);
+  innerShape.lineTo(0.72, -0.02);
+  innerShape.bezierCurveTo(0.68, -0.56, 0.31, -0.88, 0, -1.06);
+  innerShape.bezierCurveTo(-0.31, -0.88, -0.68, -0.56, -0.72, -0.02);
+  innerShape.lineTo(-0.75, 0.64);
+  innerShape.bezierCurveTo(-0.66, 0.74, -0.32, 0.9, 0, 0.96);
+
+  const innerGeo = new THREE.ExtrudeGeometry(innerShape, {
+    depth: 0.08,
+    bevelEnabled: true,
+    bevelThickness: 0.03,
+    bevelSize: 0.02,
+    bevelSegments: 3,
     curveSegments: 24
   });
-  bodyGeo.center();
-  const bodyMesh = new THREE.Mesh(bodyGeo, chromeMat);
-  lock.add(bodyMesh);
+  innerGeo.center();
+  const innerMesh = new THREE.Mesh(innerGeo, keyholeMat);
+  innerMesh.position.set(0, 0, 0.27);
+  lock.add(innerMesh);
 
-  /* Open shackle */
-  const shackle = new THREE.Group();
-  const arch = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.145, 20, 48, Math.PI), chromeMat);
-  shackle.add(arch);
+  /* Faceted red-chrome diamond emblem centered inside the shield */
+  const emblemGeo = new THREE.OctahedronGeometry(0.34, 0);
+  emblemGeo.scale(0.85, 1.25, 0.55);
+  const emblem = new THREE.Mesh(emblemGeo, chromeMat);
+  emblem.position.set(0, 0.02, 0.36);
+  lock.add(emblem);
 
-  const legGeo = new THREE.CylinderGeometry(0.145, 0.145, 0.62, 20);
-  const leftLeg = new THREE.Mesh(legGeo, chromeMat);
-  leftLeg.position.set(-0.5, -0.31, 0);
-  shackle.add(leftLeg);
-
-  const rightLeg = new THREE.Mesh(legGeo, chromeMat);
-  rightLeg.position.set(0.5, -0.31, 0);
-  shackle.add(rightLeg);
-
-  shackle.position.set(0.17, BH / 2 + 0.55, 0.02);
-  shackle.rotation.z = -0.42;
-  shackle.rotation.x = 0.05;
-  lock.add(shackle);
-
-  /* Keyhole */
-  const frontZ = DEPTH / 2 + BEVEL - 0.015;
-  const keyDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.1, 32), keyholeMat);
-  keyDisc.rotation.x = Math.PI / 2;
-  keyDisc.position.set(0, 0.08, frontZ);
-  lock.add(keyDisc);
-
-  const keyRing = new THREE.Mesh(new THREE.TorusGeometry(0.142, 0.018, 12, 40), chromeMat);
-  keyRing.position.set(0, 0.08, frontZ + 0.02);
-  lock.add(keyRing);
-
-  const slotShape = new THREE.Shape();
-  slotShape.moveTo(-0.055, 0.13);
-  slotShape.lineTo(0.055, 0.13);
-  slotShape.lineTo(0.032, -0.13);
-  slotShape.lineTo(-0.032, -0.13);
-  slotShape.closePath();
-
-  const slotGeo = new THREE.ExtrudeGeometry(slotShape, {
-    depth: 0.08,
-    bevelEnabled: false
-  });
-  slotGeo.center();
-  const keySlot = new THREE.Mesh(slotGeo, keyholeMat);
-  keySlot.position.set(0, -0.04, frontZ + 0.01);
-  lock.add(keySlot);
+  /* Thin orbiting chrome halo ring */
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.022, 16, 120), chromeMat);
+  halo.rotation.set(Math.PI * 0.42, 0.24, -0.18);
+  lock.add(halo);
 
   /* Responsive base placement */
   let isMobile = window.innerWidth <= 760;
@@ -354,7 +333,9 @@ async function init3D() {
     camera.position.z = 8.2 + scrollProgress * 1.8;
     camera.lookAt(0, 0.15, 0);
 
-    /* Red rim pulse & dust rotation */
+    /* Red rim pulse, emblem/halo spin & dust rotation */
+    emblem.rotation.y = t * 0.7;
+    halo.rotation.z = t * 0.32;
     redRim.intensity = 130 + Math.sin(t * 1.8) * 16;
     dust.rotation.y = t * 0.02;
 
