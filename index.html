@@ -59,29 +59,24 @@
 
   <main id="top">
 
-    <!-- ================= SERPENT-STYLE 3D HERO ================= -->
+    <!-- ================= REAL-TIME 3D SECURITY CORE HERO ================= -->
     <section class="viper-hero" id="hero">
-      <!-- Interactive 3D Parallax Background & Viper Centerpiece -->
-      <div class="viper-viewport" id="viper-viewport" aria-hidden="true">
-        <div class="viper-layer" id="viper-layer">
-          <img src="viper-hero.jpg" alt="" class="viper-img" />
-        </div>
-        <div class="viper-rim" aria-hidden="true"></div>
-      </div>
-
-      <!-- Giant Editorial Serif Wordmark behind/above the viper -->
-      <div class="viper-wordmark" aria-hidden="true">
+      <!-- Giant Editorial Serif Wordmark behind the live 3D object -->
+      <div class="viper-wordmark" id="hero-wordmark" aria-hidden="true">
         <span>SILEM</span>
       </div>
 
-      <!-- Minimal Bottom Controls (Exact SERPENT Video Spirit) -->
+      <!-- Real-Time Three.js 3D Security Core (transparent alpha over wordmark) -->
+      <canvas id="hero-3d" class="hero-3d" aria-hidden="true"></canvas>
+
+      <!-- Minimal Bottom Controls -->
       <div class="viper-hud">
         <div class="mood-block">
           <span class="mood-label" id="mood-label">Crimson</span>
-          <div class="mood-dots" role="group" aria-label="Hero lighting mode">
-            <button type="button" class="mood-dot active" data-mood="crimson" data-label="Crimson" aria-label="Crimson mood" title="Crimson"></button>
-            <button type="button" class="mood-dot" data-mood="emerald" data-label="Emerald" aria-label="Emerald mood" title="Emerald"></button>
-            <button type="button" class="mood-dot" data-mood="obsidian" data-label="Obsidian" aria-label="Obsidian mood" title="Obsidian"></button>
+          <div class="mood-dots" role="group" aria-label="3D lighting mode">
+            <button type="button" class="mood-dot active" data-mood="crimson" data-label="Crimson" aria-label="Crimson lighting" title="Crimson"></button>
+            <button type="button" class="mood-dot" data-mood="emerald" data-label="Emerald" aria-label="Emerald lighting" title="Emerald"></button>
+            <button type="button" class="mood-dot" data-mood="obsidian" data-label="Obsidian" aria-label="Obsidian lighting" title="Obsidian"></button>
           </div>
         </div>
 
@@ -509,6 +504,14 @@
     </div>
   </footer>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="hero3d.js"></script>
   <script src="script.js" defer></script>
 </body>
 </html>

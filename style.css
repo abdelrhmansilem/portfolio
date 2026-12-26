@@ -138,11 +138,11 @@ code {
 }
 
 .brand-name {
-  font-family: var(--display-serif);
-  font-size: 20px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  font-weight: 500;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -291,7 +291,7 @@ code {
   font-size: 12.5px;
 }
 
-/* ---------- SERPENT-STYLE 3D VIPER HERO ---------- */
+/* ---------- REAL-TIME 3D SECURITY CORE HERO ---------- */
 main { position: relative; z-index: 2; }
 
 .viper-hero {
@@ -301,89 +301,54 @@ main { position: relative; z-index: 2; }
   height: 100svh;
   min-height: 600px;
   overflow: hidden;
-  background: radial-gradient(62% 58% at 50% 42%, #7D0914 0%, #3A0409 48%, #070405 100%);
+  background: radial-gradient(62% 58% at 50% 44%, #7D0914 0%, #3A0409 48%, #070405 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  transition: background 0.7s var(--ease);
 }
 
-.viper-viewport {
+body[data-mood="emerald"] .viper-hero {
+  background: radial-gradient(62% 58% at 50% 44%, #0B5C45 0%, #062E22 48%, #040908 100%);
+}
+
+body[data-mood="obsidian"] .viper-hero {
+  background: radial-gradient(62% 58% at 50% 44%, #27272A 0%, #111113 48%, #050506 100%);
+}
+
+.hero-3d {
   position: absolute;
   inset: 0;
-  perspective: 1200px;
-  overflow: hidden;
-  background: radial-gradient(62% 58% at 50% 42%, #7D0914 0%, #3A0409 48%, #070405 100%);
-}
-
-.viper-layer {
-  position: absolute;
-  inset: -4%;
-  transform-style: preserve-3d;
-  transition: transform 0.22s ease-out;
-  will-change: transform;
-}
-
-.viper-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
+  z-index: 3;
   display: block;
-  mix-blend-mode: normal;
-  animation: viperBreath 9s ease-in-out infinite alternate;
-  transition: filter 0.6s var(--ease);
-}
-
-@keyframes viperBreath {
-  from { transform: scale(1.02) translateY(0px); }
-  to   { transform: scale(1.065) translateY(-8px); }
-}
-
-/* Lighting Mood Modes (bottom-left dots like SERPENT) */
-body[data-mood="crimson"] .viper-img {
-  filter: contrast(1.06) saturate(1.12);
-}
-
-body[data-mood="emerald"] .viper-img {
-  filter: hue-rotate(140deg) saturate(0.95) contrast(1.08);
-}
-
-body[data-mood="obsidian"] .viper-img {
-  filter: grayscale(0.92) contrast(1.18) brightness(0.96);
-}
-
-.viper-rim {
-  position: absolute;
-  inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 50% 44%, transparent 32%, rgba(7, 4, 5, 0.72) 100%),
-    linear-gradient(180deg, rgba(7, 4, 5, 0.42) 0%, transparent 26%, transparent 68%, rgba(7, 4, 5, 0.96) 100%);
 }
 
-/* Giant Cream-Ivory Editorial Wordmark */
+/* Giant Cream-Ivory Editorial Wordmark sitting BEHIND the live 3D core */
 .viper-wordmark {
   position: absolute;
-  top: 12%;
-  left: 0;
-  right: 0;
-  z-index: 2;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
-  text-align: center;
   user-select: none;
-  mix-blend-mode: screen;
-  opacity: 0.92;
+  opacity: 0.9;
+  transition: transform 0.2s ease-out;
 }
 
 .viper-wordmark span {
   display: inline-block;
   font-family: var(--display-serif);
   font-weight: 400;
-  font-size: clamp(78px, 21vw, 310px);
+  font-size: clamp(82px, 22vw, 330px);
   line-height: 0.85;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: #FBF1E8;
-  text-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
 }
 
 /* Hero Bottom HUD */

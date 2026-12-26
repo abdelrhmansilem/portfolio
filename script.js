@@ -33,36 +33,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ---------------------------------------------------------
-     2) Smooth 3D mouse-tracking parallax on the Obsidian Viper
-  --------------------------------------------------------- */
-  var vx = 0, vy = 0, tx = 0, ty = 0;
-  if (viperHero && viperLayer && !reduced) {
-    if (finePointer) {
-      viperHero.addEventListener('mousemove', function (e) {
-        var r = viperHero.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      }, { passive: true });
-      viperHero.addEventListener('mouseleave', function () {
-        tx = 0;
-        ty = 0;
-      });
-    }
-
-    function animateViper() {
-      vx += (tx - vx) * 0.065;
-      vy += (ty - vy) * 0.065;
-      var shiftY = Math.min(90, scrollYTarget * 0.16);
-      viperLayer.style.transform =
-        'translate3d(' + (-vx * 18).toFixed(2) + 'px, ' + (-vy * 12 + shiftY).toFixed(2) + 'px, 0) ' +
-        'rotateX(' + (-vy * 3.8).toFixed(2) + 'deg) rotateY(' + (vx * 5.2).toFixed(2) + 'deg) scale(1.03)';
-      requestAnimationFrame(animateViper);
-    }
-    requestAnimationFrame(animateViper);
-  }
-
-  /* ---------------------------------------------------------
-     3) Hero lighting mood switcher (Crimson / Emerald / Obsidian)
+     2) Smooth 3D lighting mood switcher (syncs with hero3d.js)
   --------------------------------------------------------- */
   var moodDots = Array.prototype.slice.call(document.querySelectorAll('.mood-dot'));
   var moodLabel = document.getElementById('mood-label');
