@@ -6,17 +6,17 @@
   <meta name="description" content="Abdelrhman Salim (0x_s1lem) — Offensive Security Researcher, Web & API Security, Bug Bounty Hunter on HackerOne & Bugcrowd, and Open-Source Vulnerability Researcher." />
   <meta name="author" content="Abdelrhman Salim" />
   <meta name="keywords" content="0x_s1lem, CyberSecurity, Offensive Security, Bug Bounty, HackerOne, Bugcrowd, GHSA, Pentesting, OWASP, PortSwigger, HackTheBox, TryHackMe, VirusAI" />
-  <meta name="theme-color" content="#060A09" />
+  <meta name="theme-color" content="#070405" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>Abdelrhman Salim (0x_s1lem) — Offensive Security Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-mood="crimson">
 
   <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -29,12 +29,6 @@
   <!-- ================= NAVBAR ================= -->
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="0x_s1lem Home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-          <path d="M12 2.5L4.5 6.2V12C4.5 16.9 7.7 21 12 22.2C16.3 21 19.5 16.9 19.5 12V6.2L12 2.5Z" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="12" cy="11.8" r="2.6" fill="#F28C28"/>
-        </svg>
-      </span>
       <span class="brand-name">0x_s1lem</span>
     </a>
 
@@ -65,42 +59,68 @@
 
   <main id="top">
 
-    <!-- ================= HERO (NordicDesigns Asymmetric Stage + Editorial Serif) ================= -->
-    <section class="hero">
-      <div class="hero-grid">
-        <!-- Left Copy Column -->
-        <div class="hero-copy">
+    <!-- ================= SERPENT-STYLE 3D HERO ================= -->
+    <section class="viper-hero" id="hero">
+      <!-- Interactive 3D Parallax Background & Viper Centerpiece -->
+      <div class="viper-viewport" id="viper-viewport" aria-hidden="true">
+        <div class="viper-layer" id="viper-layer">
+          <img src="viper-hero.jpg" alt="" class="viper-img" />
+        </div>
+        <div class="viper-rim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Giant Editorial Serif Wordmark behind/above the viper -->
+      <div class="viper-wordmark" aria-hidden="true">
+        <span>SILEM</span>
+      </div>
+
+      <!-- Minimal Bottom Controls (Exact SERPENT Video Spirit) -->
+      <div class="viper-hud">
+        <div class="mood-block">
+          <span class="mood-label" id="mood-label">Crimson</span>
+          <div class="mood-dots" role="group" aria-label="Hero lighting mode">
+            <button type="button" class="mood-dot active" data-mood="crimson" data-label="Crimson" aria-label="Crimson mood" title="Crimson"></button>
+            <button type="button" class="mood-dot" data-mood="emerald" data-label="Emerald" aria-label="Emerald mood" title="Emerald"></button>
+            <button type="button" class="mood-dot" data-mood="obsidian" data-label="Obsidian" aria-label="Obsidian mood" title="Obsidian"></button>
+          </div>
+        </div>
+
+        <a href="#intro" class="scroll-cue">Scroll to reveal <span aria-hidden="true">↓</span></a>
+
+        <a href="#research" class="pill pill--solid viper-cta">See research <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ================= HERO INTRO BAND ================= -->
+    <section class="intro-band" id="intro">
+      <div class="intro-grid">
+        <div>
           <p class="handle reveal"><span class="status-dot" aria-hidden="true"></span>0x_s1lem · available for research</p>
-          <p class="eyebrow reveal">Offensive Security Researcher <span class="sep-dot">·</span> Web &amp; API</p>
-          <h1 class="hero-title reveal">
-            <span class="line">Abdelrhman</span>
-            <span class="line line--serif">Salim<span class="accent">.</span></span>
+          <h1 class="intro-title reveal">
+            Abdelrhman <span class="serif">Salim</span><span class="accent">.</span>
           </h1>
-          <p class="hero-sub reveal">
-            Second-year Computer Science student at Suez Canal University. Finding bugs across
-            web &amp; API surfaces, publishing open-source security advisories, and building
-            AI-assisted offensive tooling.
+          <p class="intro-sub reveal">
+            Offensive security researcher and second-year Computer Science student at Suez Canal University.
+            Finding bugs across web &amp; API surfaces, publishing open-source security advisories,
+            and building AI-assisted offensive tooling.
           </p>
-          <div class="hero-actions reveal">
+          <div class="intro-actions reveal">
             <a class="pill pill--solid" href="#research">Published research <span class="arrow" aria-hidden="true">↓</span></a>
             <a class="pill pill--ghost" href="#contact">Connect <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <!-- Right Interactive 3D Showcase Stage -->
+        <!-- Interactive Terminal Dossier Card -->
         <div class="stage-wrap reveal">
           <div class="stage" id="hero-stage" data-tilt="true">
             <div class="stage-bar">
-              <div class="stage-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
+              <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <div class="stage-tabs" role="tablist" aria-label="Dossier views">
                 <button type="button" class="stage-tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
                 <button type="button" class="stage-tab" data-tab="advisories" role="tab" aria-selected="false">GHSAs</button>
                 <button type="button" class="stage-tab" data-tab="projects" role="tab" aria-selected="false">VirusAI</button>
               </div>
             </div>
-
             <div class="stage-screen">
               <div class="stage-panel active" data-panel="overview">
 <pre><code><span class="p">➜</span> <span class="c">whoami</span>
@@ -110,28 +130,22 @@
 <span class="o">[+] HackerOne · Bugcrowd · Private</span>
 <span class="o">[+] GitHub Security Advisories (OSS)</span>
 
-<span class="p">➜</span> <span class="c">cat focus.txt</span>
-<span class="o">Web &amp; API · Auth · Access Control</span>
-<span class="o">Business Logic · Supply-Chain RE</span>
-
 <span class="p">➜</span> <span class="c">status --live</span>
-<span class="o-ok">40+ reports tracked</span> · <span class="o-amb">2 published GHSAs</span><span class="cursor">▌</span></code></pre>
+<span class="o-ok">40+ reports tracked</span> · <span class="o-red">2 published GHSAs</span><span class="cursor">▌</span></code></pre>
               </div>
-
               <div class="stage-panel" data-panel="advisories">
 <pre><code><span class="p">➜</span> <span class="c">ls ./advisories --published</span>
 
 <span class="o-hi">[01] @zone-eu/mailsplit</span>
-     Severity : <span class="o-amb">Medium · CVSS 5.3</span>
+     Severity : <span class="o-red">Medium · CVSS 5.3</span>
      Outcome  : <span class="o-ok">Fixed in v5.4.32</span>
      ID       : GHSA-pggg-4f59-cwj6
 
 <span class="o-hi">[02] @frontmcp/sdk</span>
-     Severity : <span class="o-amb">Medium</span>
+     Severity : <span class="o-red">Medium</span>
      Outcome  : <span class="o-ok">Fixed in v1.13.0</span>
      ID       : GHSA-vcv8-59gp-hwv6</code></pre>
               </div>
-
               <div class="stage-panel" data-panel="projects">
 <pre><code><span class="p">➜</span> <span class="c">cat virusai.manifest</span>
 
@@ -139,21 +153,13 @@
 <span class="o">Stack  : Go · Electron · Next.js · PG16</span>
 <span class="o">Proxy  : Burp-style w/ fail-closed gate</span>
 <span class="o">Agent  : Skill library + MCP tooling</span>
-<span class="o">Extra  : Multi-shell terminal · OTP box</span>
 <span class="o-ok">Status : Live → virusai-web.vercel.app</span></code></pre>
               </div>
-            </div>
-
-            <div class="stage-meta">
-              <strong id="stage-label">0x_s1lem</strong>
-              <span id="stage-sub">Interactive dossier</span>
-              <span class="stage-live"><i class="status-dot"></i> Active</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Hero Metrics Strip -->
       <ul class="hero-stats reveal">
         <li><strong>40+</strong><span>Reports tracked across H1, BC &amp; OSS</span></li>
         <li><strong>2</strong><span>Published &amp; fixed GHSAs</span></li>
@@ -199,7 +205,7 @@
         <article class="card spotlight reveal" data-tilt="subtle">
           <div class="card-top">
             <h3><code>@zone-eu/mailsplit</code></h3>
-            <span class="tag tag--amber">Medium · CVSS 5.3</span>
+            <span class="tag tag--red">Medium · CVSS 5.3</span>
           </div>
           <p>
             Silent truncation of non-multipart MIME parts and attachments (via <code>mailparser</code>)
@@ -220,7 +226,7 @@
         <article class="card spotlight reveal" data-tilt="subtle">
           <div class="card-top">
             <h3><code>@frontmcp/sdk</code></h3>
-            <span class="tag tag--amber">Medium</span>
+            <span class="tag tag--red">Medium</span>
           </div>
           <p>
             Token minted for one service accepted by another when the request <code>Host</code>
@@ -255,7 +261,7 @@
       </div>
     </section>
 
-    <!-- ================= ABOUT ME (Natural True-Color Photo) ================= -->
+    <!-- ================= ABOUT ME (Natural True-Color Portrait) ================= -->
     <section class="section" id="about">
       <div class="about-grid">
         <div class="about-photo reveal">
@@ -330,7 +336,7 @@
         <article class="card spotlight reveal" data-tilt="subtle">
           <div class="card-top">
             <h3>VirusAI</h3>
-            <span class="tag tag--amber">v0.1.0-beta.1</span>
+            <span class="tag tag--red">v0.1.0-beta.1</span>
           </div>
           <p>
             Offensive-security workspace for bug bounty and pentesting: integrated editor, multi-shell
@@ -435,7 +441,7 @@
         <article class="card spotlight reveal" data-tilt="subtle">
           <div class="card-top">
             <span class="issuer"><img src="icons/portswigger.ico" alt="" /> PortSwigger</span>
-            <span class="tag tag--amber">In progress</span>
+            <span class="tag tag--red">In progress</span>
           </div>
           <h3>Web Security Academy</h3>
           <p>Practicing auth bypasses, access control, server-side flaws, and modern web exploitation.</p>
